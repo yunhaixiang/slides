@@ -1,0 +1,431 @@
+% Latex template: mahmoud.s.fahmy@students.kasralainy.edu.eg
+% For more details: https://www.sharelatex.com/learn/Beamer
+
+\documentclass{beamer}					% Document class
+
+\usepackage[english]{babel}				% Set language
+\usepackage[utf8x]{inputenc}			% Set encoding
+
+\mode<presentation>						% Set options
+{
+  \usetheme{default}					% Set theme
+  \usecolortheme{default} 				% Set colors
+  \usefonttheme{default}  				% Set font theme
+  \setbeamertemplate{caption}[numbered]	% Set caption to be numbered
+  \setbeamercovered{transparent}
+  \setbeamertemplate{section page}
+  {
+    \centering
+    \vfill
+    \usebeamerfont{section title}\insertsection\par
+    \vfill
+  }
+}
+
+\AtBeginSection[]
+{
+  \begin{frame}[plain]
+    \sectionpage
+  \end{frame}
+}
+
+\usepackage{graphicx}					% For including figures
+\usepackage{booktabs}					% For table rules
+\usepackage{hyperref}					% For cross-referencing
+
+\title{Trace of Frobenius}	% Presentation title
+\author{Yunhai Xiang}								% Presentation author
+\institute{Western University}					% Author affiliation
+\date{\today}									% Today's date	
+
+\begin{document}
+
+% Title page
+% This page includes the informations defined earlier including title, author/s, affiliation/s and the date
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Outline
+% This page includes the outline (Table of content) of the presentation. All sections and subsections will appear in the outline by default.
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% The following is the most frequently used slide types in beamer
+% The slide structure is as follows:
+%
+%\begin{frame}{<slide-title>}
+%	<content>
+%\end{frame}
+
+\section{Motivation}
+
+
+\begin{frame}
+\textbf{Question. }How many solutions does the equation
+  $$E:\ y^2+y=x^3+x+1$$
+  
+  have in $\mathbb F_{2^n}$, for $n\ge 1$ (counting a point at infinity)?\\
+\end{frame}
+
+\begin{frame}
+  Denoting $N_n=\# E(\mathbb F_{2^n})$ for $n\ge 1$\pause
+\[
+\begin{aligned}
+N_1&=1\\
+\pause
+N_2&=5\\
+\pause
+N_3&=13\\
+\pause
+N_4&=25\\
+\pause
+N_5&=41\\
+\pause
+N_6&=65\\
+\pause
+N_7&=113\\
+\pause
+N_8&=225
+\end{aligned}
+\]\pause
+Is there a pattern?
+\end{frame}
+
+\begin{frame}
+With sufficiently little social life, one can spot a pattern
+\[
+\begin{aligned}
+\uncover<2->{N_5&=5(25)-10(13)+10(5)-4(1)
+&\!\!\!=5N_4-10N_3+10N_2-4N_1}\\
+\uncover<3->{N_6&=5(41)-10(25)+10(13)-4(5)
+&\!\!\!=5N_5-10N_4+10N_3-4N_2}\\
+\uncover<4->{N_7&=5(65)-10(41)+10(25)-4(13)
+&\!\!\!=5N_6-10N_5+10N_4-4N_3}\\
+\uncover<5->{N_8&=5(113)-10(65)+10(41)-4(25)
+&\!\!\!=5N_7-10N_6+10N_5-4N_4}
+\end{aligned}
+\]
+\end{frame}
+
+\begin{frame}
+\textbf{Conjecture.} The numbers $N_n$ satisfy \pause
+\[N_{n}=5N_{n-1}-10N_{n-2}+10N_{n-3}-4N_{n-4}\]\pause
+for $n\ge 5$. \\
+\pause
+\vspace{3mm}
+Assuming this conjecture, we can easily find a formula for $N_n$.
+\end{frame}
+\begin{frame}
+Consider the $\mathbb C$-vector space $V$ of sequences $(a_n)_{n\in\mathbb Z}$ in $\mathbb C$ satisfying\pause
+\[a_{n}=5a_{n-1}-10a_{n-2}+10a_{n-3}-4a_{n-4}\]\pause
+for all $n\in\mathbb Z$. \\
+\pause
+\vspace{3mm}
+There is an obvious isomorphism\pause
+$$\varphi:V\rightarrow\mathbb C^4\qquad (a_n)_{n\in\mathbb Z}\mapsto (a_1,a_2,a_3,a_4)$$\pause
+so $\mathrm{dim}V=4$. 
+\end{frame}
+\begin{frame}
+  Now consider the linear operator\pause 
+   $$F:V\rightarrow V\qquad F((a_n)_{n\in\mathbb Z})=(a_{n+1})_{n\in\mathbb Z}$$\pause
+  \pause By the recurrence relation, one easily sees that 
+  \pause
+  \[F^4=5F^3-10F^2+10F-4I\]
+  \pause
+  The minimal polynomial must be degree $4$, \pause so char. poly. of $F$ is
+  \[\lambda^4-5\lambda^3+10\lambda^2-10T+4=(\lambda-1)(\lambda-2)(\lambda^2-2\lambda+2)\]
+  \pause
+  so the eigenvalues are $1,2$ and the two roots $\alpha,\beta$ of $\lambda^2-2\lambda+2$
+\end{frame}
+
+\begin{frame}
+The eigenvectors are $(1)_{n\in\mathbb Z},(2^n)_{n\in\mathbb Z},(\alpha^n)_{n\in\mathbb Z},(\beta^n)_{n\in\mathbb Z}$,\pause which are linearly independent, hence forming an eigenbasis. \pause Thus
+\[N_n=A+B2^n+C\alpha^n+D\beta^n\]
+\pause
+Solving a linear system of equations for $n=1,2,3,4$, we get\pause
+$$N_n=1+2^n-\alpha^n-\beta^n$$
+\pause 
+The coefficients are $\pm 1$: \textbf{this is an important hint}. 
+\end{frame}
+\begin{frame}
+We decompose $V=H^0\oplus H^1\oplus H^2$ where 
+\pause
+\[
+\begin{aligned}
+H^0&=\mathrm{Span}\{(1)_{n\in\mathbb Z}\}\\
+H^1&=\mathrm{Span}\{(\alpha^n)_{n\in\mathbb Z},(\beta^n)_{n\in\mathbb Z}\}\\
+H^2&=\mathrm{Span}\{(2^n)_{n\in\mathbb Z}\}\\
+\end{aligned}
+\]
+\pause
+Then by rearraging the formulas\pause
+\[
+\begin{aligned}
+N_n&=1^n-(\alpha^n+\beta^n)+2^n\\
+&=\mathrm{tr}(F^n\mid H^0)-\mathrm{tr}(F^n\mid H^1)+\mathrm{tr}(F^n\mid H^2)\\
+\end{aligned}\]
+\pause
+where $\mathrm{tr}(F^n\mid H^i)$ represents trace of $F^n$ restricted to $H^i$.
+\end{frame}
+\begin{frame}
+\textbf{Theorem (Lefschetz).} Let $X$ be a compact complex manifold \pause and $f:X\rightarrow X$ a holomorphic map with isolated simple fixed points; \pause let 
+\[\Lambda_f:=\sum_{k \geq 0}(-1)^k \operatorname{tr}\left(f_*\mid H_k(X, \mathbb{Q})\right)\]
+which we call its \textit{Lefschetz number}, \pause then 
+\[\Lambda_f=\# \{x\in X:f(x)=x\}\]
+counts the number of fixed points of $f$. 
+\end{frame}
+\begin{frame}
+  Define the \textit{arithmetic Frobenius} for $\overline{\mathbb F_q}$ \pause
+  $$F:\overline{\mathbb F_q}\rightarrow \overline{\mathbb F_q}\qquad x\mapsto x^q$$
+  \pause
+  We note that for any variety $X$ over $\mathbb F_q$, \pause
+  \[X(\mathbb F_{q^n})=X(\overline{\mathbb F_{q}})^{\mathrm{Frob}_q^n}\]\pause
+  where $\mathrm{Frob}_q:X_{\overline{\mathbb F_q}}\rightarrow X_{\overline{\mathbb F_q}}$ is the \textit{geometric Frobenius}, \pause defined by
+  \[\mathrm{Frob}_q=\mathrm{id}_X\times_{\mathbb F_q}F^{-1}:X\times_{\mathbb F_q}\overline{\mathbb F_q}\rightarrow X\times_{\mathbb F_q}\overline{\mathbb F_q}\]\pause
+  base changing along the inverse of the arithmetic Frobenius.
+\end{frame}
+
+\begin{frame}
+\textbf{Conjecture (Weil, 1949).} Suppose that $X$ is a smooth projective geometrically connected variety of dimension $d$ over $\mathbb F_q$, \pause and define $N_n:=\# X(\mathbb F_{q^n})$ for $n\ge 1$\pause, then there exists finitely many algebraic integers $\lambda_{i,j}$ such that for all $n\ge 1$
+\[N_n=\sum_{i}(-1)^i\sum_{j}\lambda_{i,j}^n\]\pause
+In particular, $t_i=\sum_j\lambda_{i,j}^n$ should arise as the trace of the induced map of $\mathrm{Frob}_q^n$ on a certain kind of cohomology group $H^i$ of $X$. 
+\end{frame}
+
+
+\begin{frame}
+For each scheme $X/\mathbb F_q$ of finite type, it has a \textit{zeta function}\pause
+\[\zeta_X(T)=\mathrm{exp}\left(\sum_{n\ge 1}\frac{\# X(\mathbb F_q^n)}{n}T^n\right)\in \mathbb Q[[T]]\]
+\pause
+The aforementioned conjecture is then equivalent to factoring\pause
+\[\zeta_X(T)=\prod_{i}P_i(T)^{(-1)^i}\]\pause
+where $P_i(T)\in\mathbb Z[T]$ are the char. poly. of Frobeninus. \\
+\pause 
+\vspace{3mm}
+This is part of a series of conjectures called \textit{Weil conjectures}. 
+\end{frame}
+
+\begin{frame}
+  In 1960, \textbf{Bernard Dwork} (my academic great grandfather) proved the previous conjecture using $p$-adic analysis. \\
+  \pause 
+  \vspace{3mm}
+  In 1963, \textbf{Alexander Grothendieck} constructed \textit{étale cohomology} in \textit{Théorie des topos et cohomologie étale des schémas}.\\
+  \pause 
+  \vspace{3mm}
+  In 1964, \textbf{Grothendieck--Artin--Verdier} gave a proof of the same conjecture by developing an analogue for Lefschetz theorem using $\ell$-adic étale cohomology, \pause along with the rest of Weil conjectures, except Riemann Hypothesis, which was proven in 1974 by \textbf{Deligne}. 
+\end{frame}
+
+\section{Grothendieck--Lefschetz Trace Formula}
+
+
+
+\begin{frame}
+  Let $\ell$ be a prime such that $\ell\ne \mathrm{char}(\mathbb F_q)$\\
+  \pause 
+  \vspace{3mm}
+  \textbf{Definition.} An \textit{$\ell$-adic sheaf} (of modules) on a noetherian scheme $X/\mathbb F_q$ is a projective system $\{\mathcal F_n\}_{n\ge 1}$ of étale sheaves \pause in the sense that $\mathcal F_n$ is a sheaf of $\mathbb Z/\ell^n\mathbb Z$-modules on $X_{\mathrm{\acute{e}t}}$ for all $n$, \pause and there are morphisms $\mathcal F_{n+1}\rightarrow\mathcal F_n$ of sheaves of $\mathbb Z/\ell^{n+1}\mathbb Z$-modules (regarding $\mathcal F_n$ via restriction of scalars) for all $n$, \pause such that the induced maps
+  \[\mathcal F_{n+1}\otimes_{\mathbb Z/\ell^{n+1}\mathbb Z}\mathbb Z/\ell^n\mathbb Z\longrightarrow\mathcal F_n\]
+  are isomorphisms of sheaf of $\mathbb Z/\ell^n\mathbb Z$-modules for all $n$; \pause Equivalently,
+  \[\mathcal F_{n+1}/\ell^n\mathcal F_{n+1}\longrightarrow \mathcal F_n\]
+  are isomorphisms of sheaf of $\mathbb Z/\ell^n\mathbb Z$-modules for all $n$.
+\end{frame}
+
+\begin{frame}
+\textbf{Definition.} Let $\{\mathcal F\}_{n\ge 1}$ be an $\ell$-adic sheaf on  $X/\mathbb F_q$ a noetherian scheme, then we say it is \pause 
+\begin{enumerate}
+  \item \textit{lisse} if each $\mathcal F_n$ is locally constant with finite stalks,\pause
+  \item \textit{constructible} if there exists a \textit{stratification} $X=\coprod_{i=0}^N X_i$ into locally closed subschemes \pause such that $\mathcal F_n$ is locally constant on each $X_i$ with finite stalks for all  $n$.
+\end{enumerate}
+
+\vspace{3mm}
+\pause
+\textbf{Definition.} Let $\mathcal F=\{\mathcal F\}_{n\ge 1}$ be a constructible $\ell$-adic sheaf, let\pause
+\[
+\begin{aligned}
+\mathrm H^i_{\mathrm{\acute{e}t}}(X,\mathcal F)&=\lim_{\stackrel{\longleftarrow}{n}}\mathrm{H}_{\mathrm{\acute{e}t}}^i(X,\mathcal F_n)\\
+\mathrm H^i_{\mathrm{\acute{e}t}}(X,\mathcal F_{\mathbb{Q}_\ell})&=\mathrm H^i_{\mathrm{\acute{e}t}}(X,\mathcal F)\otimes_{\mathbb Z_{\ell}} \mathbb Q_\ell\\
+\end{aligned}\] \pause
+for any scheme $X$ in which $\ell$ is invertible.
+\end{frame}
+
+\begin{frame}
+  \textbf{Theorem (Grothendieck--Lefschetz).} Suppose $X$ is a smooth projective geometrically connected variety of dimension $d$ over $\mathbb F_q$, \pause then for any $n\ge 1$, we have 
+  \[\# X(\mathbb F_{q^n})=\sum_{i=1}^{2d}(-1)^i\mathrm{tr}(\mathrm{Frob}_q^n\mid \mathrm H^i_{\mathrm{\acute{e}t}}(X,\mathbb Q_\ell))\]
+  \pause where $\ell$ is a prime with $\ell\ne\mathrm{char}(\mathbb F_q)$
+\end{frame}
+
+\section{Sketch of Proof}
+
+\begin{frame}
+\textbf{Definition.} Let $X/\mathbb F_q$ be a scheme and $f:X\rightarrow X$ a morphism. \pause Let the \textit{graph} of $f$ be 
+\pause $$\Gamma_f:X\rightarrow X\times X\qquad \Gamma_f=(\mathrm{id},f)$$
+\pause 
+and define the \textit{diagonal} as\pause 
+$$\Delta:X\rightarrow X\times X\qquad \Delta=(\mathrm{id},\mathrm{id})$$
+
+
+\pause
+We then have $\# X(\mathbb F_{q^n})=\#(\Gamma_{\mathrm{Frob}_q^n}\cap \Delta)$. 
+\end{frame}
+
+\begin{frame}
+  Let $Z,W$ be integral closed subschemes of a scheme $X$ over an algebraically closed field of complementary dimension. \pause Suppose they intersect transversely i.e. for all $p\in Z\cap W$, $$\mathrm{T}_p(Z)+\mathrm{T}_p(W)=\mathrm{T}_p(X)$$
+  \pause then their \textit{intersection product} $[Z]\cdot [W]$ is a linear combination of their intersection points with coefficients all $1$. \pause Its degree
+  \[\mathrm{deg}([Z]\cdot [W])=\sum_{p\in Z\cap W}1=\#(Z\cap W)\]
+  counts the number of intersections. 
+
+\end{frame}
+
+\begin{frame}
+  \textbf{Definition.} Let $d\in\mathbb Z$, the \textit{Tate twist} of the $\ell$-adic sheaf $\mathbb Z_\ell$
+  $$\mathbb Z_\ell(d)=
+  \left\{\begin{matrix}
+    \alt<2->{\mathbb Z_\ell(1)^{\otimes d}}{\color{black!35}\mathbb Z_\ell(1)^{\otimes d}}&
+    \alt<2->{\mathrm{if\ }d>1}{\color{black!35}\mathrm{if\ }d>1}\\
+    \alt<3->{\varprojlim_n \mu_{\ell^n}}{\color{black!35}\varprojlim_n \mu_{\ell^n}}&
+    \alt<3->{\mathrm{if\ }d=1}{\color{black!35}\mathrm{if\ }d=1}\\
+    \alt<4->{\mathbb Z_\ell}{\color{black!35}\mathbb Z_\ell}&
+    \alt<4->{\mathrm{if\ }d=0}{\color{black!35}\mathrm{if\ }d=0}\\
+    \alt<5->{\mathrm{Hom}_{\mathbb Z_\ell}(\mathbb Z_\ell (1),\mathbb Z_\ell)}{\color{black!35}\mathrm{Hom}_{\mathbb Z_\ell}(\mathbb Z_\ell (1),\mathbb Z_\ell)}&
+    \alt<5->{\mathrm{if\ }d=-1}{\color{black!35}\mathrm{if\ }d=-1}\\
+    \alt<6->{\mathbb Z_\ell(-1)^{\otimes d}}{\color{black!35}\mathbb Z_\ell(-1)^{\otimes d}}&
+    \alt<6->{\mathrm{if\ }d<-1}{\color{black!35}\mathrm{if\ }d<-1}\\
+  \end{matrix}\right.$$
+  \onslide<7->{
+  and define $\mathbb Q_\ell(d)=\mathbb Z_\ell (d)\otimes_{\mathbb Z_\ell}\mathbb Q_\ell$ for all $d$.
+  }
+\end{frame}
+
+\begin{frame}
+Let $X$ be a smooth scheme over a field, $\ell$ a prime invertible in $X$, and $0\le r\le\mathrm{dim}X$ an integer, \pause then there is \textit{$\ell$-adic cycle class map}
+\[\mathrm{cl}_X^r:\mathrm{CH}^r(X)\rightarrow \mathrm{H}^{2r}_{\mathrm{\acute{e}t}}(X,\mathbb Z_\ell(r))\]
+\pause which associates to each integral closed codimension $r$ subschemes (up to rational equivalence) a class in $\mathrm{H}^{2r}_{\mathrm{\acute{e}t}}(X,\mathbb Z_\ell(r))$. \\
+\vspace{3mm}\pause
+Moreover, for $[Z]$ codimension $s$ and $[W]$ codimension $t$,\pause
+\[\mathrm{cl}_X^{s+t}([Z]\cdot [W])=\mathrm{cl}_X^s([Z])\smile \mathrm{cl}_X^t([W])\]
+\pause 
+where $\cdot$ is the intersection product and $\smile$ the cup product. 
+\end{frame}
+\begin{frame}
+Assume $X$ is smooth proper geometrically connected with a prime $\ell$ invertible. \pause There is a \textit{trace map} from the top cohomology
+\[\int_X:\mathrm{H}_{\mathrm{\acute{e}t}}^{2d}(X,\mathbb Z_\ell(d))\rightarrow\mathbb Z_\ell\]
+\pause that has the property that \pause
+\[\deg ([Z])=\int_X\mathrm{cl}([Z])\]\pause
+for any closed integral subscheme $Z$. 
+\end{frame}
+\begin{frame}
+\textbf{Theorem (Poincare Duality). } With same settings. \pause  The map
+\[\mathrm{H}_{\mathrm{\acute{e}t}}^{i}(X,\mathbb Z_\ell(r))\times \mathrm{H}_{\mathrm{\acute{e}t}}^{2d-i}(X,\mathbb Z_\ell(d-r))\xrightarrow{\smile} \mathrm{H}^{2d}_{\mathrm{\acute{e}t}}(X,\mathbb Z_\ell(d))\xrightarrow{\int_X}\mathbb Z_\ell\]\pause
+is a perfect pairing for all $0\le i\le 2d$ and $0\le r\le d$. 
+\end{frame}
+
+\begin{frame}
+\textbf{Theorem (Kunneth formula). }Let $X,Y$ be schemes over a common base field, $\mathcal F,\mathcal G$ be $\ell$-adic sheaves. \pause The \textit{Kunneth map}
+\[\bigoplus_{i+j=n}\mathrm{H}^i(X,\mathcal F)\otimes \mathrm{H}^j(Y,\mathcal G)\xrightarrow{\alpha\otimes \beta\mapsto \pi_1^*\alpha\smile \pi_2^*\beta}\mathrm{H}^{i+j}(X\times Y,\mathcal F\boxtimes \mathcal G)\]
+is an isomorphism, where $\mathcal F\boxtimes G:=\pi_1^*\mathcal F\otimes \pi_2^*\mathcal G$
+\end{frame}
+
+\begin{frame}
+  With Poincare duality, we identify\pause
+  \[\mathrm{H}^{2d-i}(X,\mathbb Q_\ell(d))=\mathrm{H}^{i}(X,\mathbb Q_\ell)^{\vee}\] \pause
+  With Kunneth formula, we have\pause 
+  \[
+  \begin{aligned}
+  \mathrm{H}^{2d}(X\times X,\mathbb Q_\ell(d))
+  &\cong\bigoplus_{i=0}^{2d}\mathrm{H}^{i}(X,\mathbb Q_\ell)\otimes \mathrm{H}^{2d-i}(X,\mathbb Q_\ell(d))\\
+  &\cong\bigoplus_{i=0}^{2d}\mathrm{H}^{i}(X,\mathbb Q_\ell)\otimes \mathrm{H}^{i}(X,\mathbb Q_\ell)^\vee\\
+  &\cong\bigoplus_{i=0}^{2d}\mathrm{End}(\mathrm{H}^{i}(X,\mathbb Q_\ell))
+  \end{aligned}\]
+\end{frame}
+
+\begin{frame}
+Under the identification to $\bigoplus_{i=0}^{2d}\mathrm{End}(\mathrm{H}^{i}(X,\mathbb Q_\ell))$, \pause
+\[\mathrm{cl}([\Delta])\sim \mathrm{id}\qquad \mathrm{and}\qquad \mathrm{cl}([\Gamma_f])\sim f^*\]
+\pause 
+Picking basis $(e_{i,\alpha})$ of $\mathrm H^i(X,\mathbb Q_\ell)$ for each $i$. One computes\pause
+\[\begin{aligned}
+  \mathrm{cl}([\Delta])&=\sum_{i,\alpha}e_{i,\alpha}\boxtimes e_{i,\alpha}^\vee\\
+  \mathrm{cl}([\Gamma_f])&=\sum_{i,\alpha}f^*(e_{i,\alpha})\boxtimes e_{i,\alpha}^\vee
+\end{aligned}\]\pause
+where $\alpha\boxtimes \beta:=\pi_1^*(\alpha)\smile \pi_2^*(\beta)$, where $e_{i,\alpha}^\vee$ is the Poincare dual.
+\end{frame}
+
+\begin{frame}
+  Let $f=\mathrm{Frob}_q^n$. The pièce de résistance is 
+  \[\begin{aligned}
+    \uncover<1->{\#X(\mathbb F_{q^n})
+    &=\#(\Delta\cap\Gamma_f)}\\
+    \uncover<2->{&=\deg([\Delta]\cdot[\Gamma_f])}\\
+    \uncover<3->{&=\int_{X\times X}\mathrm{cl}([\Delta]\cdot[\Gamma_f])}\\
+    \uncover<4->{&=\int_{X\times X}\mathrm{cl}([\Delta])\smile\mathrm{cl}([\Gamma_f])}\\
+    \uncover<5->{&=\int_{X\times X}\left(\sum_{i,\alpha}e_{i,\alpha}\boxtimes e_{i,\alpha}^\vee\right)\smile
+    \left(\sum_{j,\beta}f^*(e_{j,\beta})\boxtimes e_{j,\beta}^\vee\right)}\\
+    \uncover<6->{&=\sum_{i,\alpha,j,\beta}\int_{X\times X}
+    (e_{i,\alpha}\boxtimes e_{i,\alpha}^\vee)\smile
+    (f^*(e_{j,\beta})\boxtimes e_{j,\beta}^\vee)}
+  \end{aligned}\]
+\end{frame}
+
+\begin{frame}
+  Using the graded commutativity of box tensors\pause
+  \[(\alpha\boxtimes \beta)\smile (\gamma\boxtimes\delta)=(-1)^{\deg(\beta)\deg(\gamma)}(\alpha\boxtimes\gamma)\smile (\beta\boxtimes \delta)\]\pause
+  and the \textit{cohomological Fubini formula}\pause
+  \[\int_{X\times Y}(\alpha\boxtimes\beta)=\left(\int_X\alpha\right)\left(\int_Y\beta\right)\]\pause
+  we find that \pause
+  {\footnotesize
+  \[\int_{X\times X}
+    (e_{i,\alpha}\boxtimes e_{i,\alpha}^\vee)\smile
+    (f^*(e_{j,\beta})\boxtimes e_{j,\beta}^\vee)=(-1)^{ij}\int_Xe_{i,\alpha}\smile f^*(e_{j,\beta})\int_Xe_{i,\alpha}^\vee\smile e_{j,\beta}^\vee\]
+  }
+\end{frame}
+
+\begin{frame}
+  The trace $\int_X\alpha$ is only nonzero when $\alpha$ is a top cohomological class, which is only when $i+j=2d$. 
+  \[
+  \begin{aligned}
+  \onslide<2->{\#X(\mathbb F_{q^n})&=\sum_{i,\alpha,j,\beta}(-1)^{ij}\int_Xe_{i,\alpha}\smile f^*(e_{j,\beta})\int_Xe_{i,\alpha}^\vee\smile e_{j,\beta}^\vee}\\
+  \onslide<3->{&=\sum_{i,\alpha,\beta}(-1)^{i}\int_Xe_{i,\alpha}\smile f^*(e_{2d-i,\beta})\int_Xe_{i,\alpha}^\vee\smile e_{2d-i,\beta}^\vee}\\
+  \onslide<4->{&=\sum_{i,\alpha}(-1)^i\int_Xe_{i,\alpha}\smile f^*(e_{i,\alpha})}
+  \end{aligned}
+  \]
+  
+\end{frame}
+
+\begin{frame}
+We now write $f^*(e_{i,\alpha})=\sum_{\beta}m_{\beta,\alpha}e_{i,\beta}$, so $(m_{\beta,\alpha})$ is the matrix of $f^*$ on the vector space $\mathrm H^i(X,\mathbb Q_\ell)$. \pause 
+Then
+\[\begin{aligned}
+  \sum_{\alpha}\int_Xe_{i,\alpha}\smile f^*(e_{i,\alpha})&=\sum_{\alpha,\beta}m_{\beta,\alpha}\int_X(e_{i,\alpha}\smile e_{i,\beta})\\
+  &=\sum_{\alpha}m_{\alpha,\alpha}\\
+  &=\mathrm{tr}(f^*\mid \mathrm{H}^i(X,\mathbb Q_\ell))
+\end{aligned}\]
+\pause
+Putting everything together, \pause
+\[\#X(\mathbb F_{q^n})=\sum_i(-1)^i\mathrm{tr}(f^*\mid \mathrm{H}^i(X,\mathbb Q_\ell))\]\pause 
+Voila! 
+\end{frame}
+
+\section{Applications and Future Directions}
+
+\begin{frame}
+  Applications:\pause
+  \begin{enumerate}
+    \item Arithmetic Statistics in Function Fields: Katz, Sarnak, Deligne, Ellenberg, Kowalski, Hall, Venkatesh, Landesmann\pause
+    \item Exponential Sums: Laumon, Sawin, Michel, Kowalski, Bonolis
+  \end{enumerate}
+
+\end{frame}
+
+\section{References}
+
+
+
+% Adding the option 'allowframebreaks' allows the contents of the slide to be expanded in more than one slide.
+\begin{frame}{References}
+	\nocite{Milne1980}
+	\tiny\bibliography{references}
+	\bibliographystyle{apalike}
+\end{frame}
+
+\end{document}

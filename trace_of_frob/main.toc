@@ -1,0 +1,6 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Motivation}{3}{0}{1}
+\beamer@sectionintoc {2}{Grothendieck--Lefschetz Trace Formula}{74}{0}{2}
+\beamer@sectionintoc {3}{Sketch of Proof}{91}{0}{3}
+\beamer@sectionintoc {4}{Applications and Future Directions}{155}{0}{4}
+\beamer@sectionintoc {5}{References}{159}{0}{5}
